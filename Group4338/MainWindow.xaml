@@ -41,7 +41,10 @@
                     <RowDefinition />
                     <RowDefinition />
                     <RowDefinition />
-                    <RowDefinition />
+                    <Button Content="Показать автора (№19)" 
+        Click="ShowAuthorButton_Click" 
+        HorizontalAlignment="Center" 
+        Margin="5"/>
                     <RowDefinition />
                     <RowDefinition />
                     <RowDefinition />
