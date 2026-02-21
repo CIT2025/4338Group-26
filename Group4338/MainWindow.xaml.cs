@@ -6,5 +6,10 @@ namespace Group4338
     {
         public MainWindow()
             => InitializeComponent();
+
+        private void ShowAuthorButton_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
