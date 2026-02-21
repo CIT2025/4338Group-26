@@ -6,5 +6,11 @@ namespace Group4338
     {
         public MainWindow()
             => InitializeComponent();
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            var infoWindow = new _4338_Salikaeva();
+            infoWindow.Show();
+        }
     }
 }

@@ -10,6 +10,7 @@
         Width="800">
     <Grid>
         <Grid>
+            
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
@@ -20,6 +21,13 @@
                        VerticalAlignment="Center"
                        FontSize="15px" 
                        Grid.Row="0" />
+            <Grid>
+                <!-- Другие элементы -->
+                <Button Content="Обо мне" 
+            Click="Button_Click" 
+            HorizontalAlignment="Left" 
+            Margin="50,50,0,0"/>
+            </Grid>
 
             <Grid Grid.Row="1">
                 <Grid.RowDefinitions>
@@ -50,9 +58,6 @@
                     <RowDefinition />
                 </Grid.RowDefinitions>
 
-                <!-- Места для добавления элементов управления -->
-
-                <!---->
 
             </Grid>
         </Grid>
