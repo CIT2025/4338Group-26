@@ -49,10 +49,15 @@
                     <RowDefinition />
                     <RowDefinition />
                 </Grid.RowDefinitions>
+                <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
 
-                <!-- Места для добавления элементов управления -->
+                    <Button Content="About Author"
+                    Width="200"
+                    Height="40"
+                    Click="About_Click"/>
 
-                <!---->
+                </StackPanel>
 
             </Grid>
         </Grid>

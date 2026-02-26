@@ -6,5 +6,11 @@ namespace Group4338
     {
         public MainWindow()
             => InitializeComponent();
+
+        private void About_Click(object sender, RoutedEventArgs e)
+        {
+            AuthorWindow window = new AuthorWindow();
+            window.Show();
+        }
     }
 }
