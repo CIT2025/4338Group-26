@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Group4338
 {
@@ -10,7 +6,7 @@ namespace Group4338
     {
         public int Id { get; set; }
         public string OrderCode { get; set; } = string.Empty;
-        public DateTime DateCreated { get; set; }
+        public string DateCreated { get; set; } = string.Empty; // Изменили с DateTime на string
         public int ClientId { get; set; }
         public string Services { get; set; } = string.Empty;
     }

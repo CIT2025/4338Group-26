@@ -14,15 +14,38 @@ namespace Group4338
                 foreach (var order in orders)
                 {
                     string sql = @"INSERT OR REPLACE INTO orders 
-                        (id, order_code, date_created, client_id, services) 
-                        VALUES (@id, @code, @date, @client, @services)";
+                (id, order_code, date_created, client_id, services) 
+                VALUES (@id, @code, @date, @client, @services)";
                     using (var cmd = new SqliteCommand(sql, conn))
                     {
                         cmd.Parameters.AddWithValue("@id", order.Id);
                         cmd.Parameters.AddWithValue("@code", order.OrderCode);
-                        cmd.Parameters.AddWithValue("@date", order.DateCreated.ToString("yyyy-MM-dd"));
+                        cmd.Parameters.AddWithValue("@date", order.DateCreated);
                         cmd.Parameters.AddWithValue("@client", order.ClientId);
                         cmd.Parameters.AddWithValue("@services", order.Services);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+            }
+        }
+
+        public void InsertOrdersFromJson(List<OrderJson> jsonOrders, string dbPath)
+        {
+            using (var conn = new SqliteConnection($"Data Source={dbPath}"))
+            {
+                conn.Open();
+                foreach (var jsonOrder in jsonOrders)
+                {
+                    string sql = @"INSERT OR REPLACE INTO orders 
+                        (id, order_code, date_created, client_id, services) 
+                        VALUES (@id, @code, @date, @client, @services)";
+                    using (var cmd = new SqliteCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@id", jsonOrder.Id);
+                        cmd.Parameters.AddWithValue("@code", jsonOrder.OrderCode);
+                        cmd.Parameters.AddWithValue("@date", jsonOrder.DateCreated);
+                        cmd.Parameters.AddWithValue("@client", jsonOrder.ClientId);
+                        cmd.Parameters.AddWithValue("@services", jsonOrder.Services);
                         cmd.ExecuteNonQuery();
                     }
                 }
@@ -45,7 +68,7 @@ namespace Group4338
                         {
                             Id = reader.GetInt32(0),
                             OrderCode = reader.GetString(1),
-                            DateCreated = DateTime.Parse(reader.GetString(2)),
+                            DateCreated = reader.GetString(2), // Оставляем как строку
                             ClientId = reader.GetInt32(3),
                             Services = reader.GetString(4)
                         });

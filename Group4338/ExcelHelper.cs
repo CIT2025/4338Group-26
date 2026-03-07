@@ -25,7 +25,10 @@ namespace Group4338
 
             try
             {
-                using (var wb = new XLWorkbook(dialog.FileName))
+                string tempFile = Path.GetTempFileName() + ".xlsx";
+                File.Copy(dialog.FileName, tempFile, true);
+
+                using (var wb = new XLWorkbook(tempFile))
                 {
                     var ws = wb.Worksheet(1);
                     int row = 2;
@@ -36,13 +39,17 @@ namespace Group4338
                         {
                             Id = ws.Cell(row, 1).GetValue<int>(),
                             OrderCode = ws.Cell(row, 2).GetValue<string>(),
-                            DateCreated = ws.Cell(row, 3).GetDateTime(),
+                            // Исправлено: получаем дату как DateTime и преобразуем в строку
+                            DateCreated = ws.Cell(row, 3).GetDateTime().ToString("yyyy-MM-dd"),
                             ClientId = ws.Cell(row, 4).GetValue<int>(),
                             Services = ws.Cell(row, 5).GetValue<string>()
                         });
                         row++;
                     }
                 }
+
+                if (File.Exists(tempFile))
+                    File.Delete(tempFile);
             }
             catch (Exception ex)
             {
@@ -75,17 +82,17 @@ namespace Group4338
                 using (var wb = new XLWorkbook())
                 {
                     // Группировка по дате создания заказа (Вариант 3)
-                    var grouped = orders.GroupBy(o => o.DateCreated.Date);
+                    var grouped = orders.GroupBy(o => o.DateCreated);
 
                     foreach (var group in grouped)
                     {
-                        string sheetName = group.Key.ToString("ddMMyyyy");
+                        // Исправлено: убираем Replace, используем просто дату
+                        string sheetName = group.Key.Replace("-", "");
                         if (sheetName.Length > 31)
                             sheetName = sheetName.Substring(0, 31);
 
                         var ws = wb.Worksheets.Add(sheetName);
 
-                        // Заголовки согласно варианту 3
                         ws.Cell(1, 1).Value = "Id";
                         ws.Cell(1, 2).Value = "Код заказа";
                         ws.Cell(1, 3).Value = "Дата создания";
@@ -97,7 +104,7 @@ namespace Group4338
                         {
                             ws.Cell(row, 1).Value = order.Id;
                             ws.Cell(row, 2).Value = order.OrderCode;
-                            ws.Cell(row, 3).Value = order.DateCreated.ToString("yyyy-MM-dd");
+                            ws.Cell(row, 3).Value = order.DateCreated;
                             ws.Cell(row, 4).Value = order.ClientId;
                             ws.Cell(row, 5).Value = order.Services;
                             row++;
@@ -107,12 +114,12 @@ namespace Group4338
                     }
 
                     wb.SaveAs(saveDialog.FileName);
-                    MessageBox.Show($"Экспорт успешен!\nСоздано листов: {wb.Worksheets.Count}");
+                    MessageBox.Show($"Экспорт в Excel успешен!\nЛистов: {wb.Worksheets.Count}");
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка при экспорте: {ex.Message}");
+                MessageBox.Show($"Ошибка при экспорте в Excel: {ex.Message}");
             }
         }
     }

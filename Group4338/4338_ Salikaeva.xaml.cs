@@ -1,6 +1,11 @@
-﻿using Microsoft.Data.Sqlite;  // Вместо System.Data.SQLite
-using System.IO;
+﻿using System;
 using System.Windows;
+using Microsoft.Data.Sqlite;
+using System.IO;
+using Microsoft.Win32;
+using ClosedXML.Excel;
+using System.Linq;
+using System.Collections.Generic;
 
 namespace Group4338
 {
@@ -9,6 +14,8 @@ namespace Group4338
         string dbPath = "orders.db";
         DatabaseHelper dbHelper = new DatabaseHelper();
         ExcelHelper excelHelper = new ExcelHelper();
+        JsonHelper jsonHelper = new JsonHelper();
+        WordHelper wordHelper = new WordHelper();
 
         public _4338_Salikaeva()
         {
@@ -40,20 +47,40 @@ namespace Group4338
             }
         }
 
-        private void btnImport_Click_1(object sender, RoutedEventArgs e)
+        // Кнопка Импорт из Excel (Лаб 3)
+        private void BtnImport_Click(object sender, RoutedEventArgs e)
         {
             var orders = excelHelper.ImportFromExcel();
             if (orders != null)
             {
                 dbHelper.InsertOrders(orders, dbPath);
-                MessageBox.Show($"Импортировано {orders.Count} записей");
+                MessageBox.Show($"Импортировано {orders.Count} записей из Excel");
             }
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        // Кнопка Экспорт в Excel (Лаб 3)
+        private void BtnExport_Click(object sender, RoutedEventArgs e)
         {
             var orders = dbHelper.GetAllOrders(dbPath);
             excelHelper.ExportToExcel(orders);
+        }
+
+        // Кнопка Импорт JSON (Лаб 4)
+        private void BtnImportJson_Click(object sender, RoutedEventArgs e)
+        {
+            var jsonOrders = jsonHelper.ImportFromJson();
+            if (jsonOrders != null)
+            {
+                dbHelper.InsertOrdersFromJson(jsonOrders, dbPath);
+                MessageBox.Show($"Импортировано {jsonOrders.Count} записей из JSON");
+            }
+        }
+
+        // Кнопка Экспорт в Word (Лаб 4)
+        private void BtnExportWord_Click(object sender, RoutedEventArgs e)
+        {
+            var orders = dbHelper.GetAllOrders(dbPath);
+            wordHelper.ExportToWord(orders);
         }
     }
 }
