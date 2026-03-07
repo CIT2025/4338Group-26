@@ -1,0 +1,37 @@
+[
+  {
+    "Id": 1,
+    "OrderCode": "ORD-20250001",
+    "DateCreated": "2025-01-01",
+    "ClientId": 101,
+    "Services": "Прокат лыж"
+  },
+  {
+    "Id": 2,
+    "OrderCode": "ORD-20250002",
+    "DateCreated": "2025-01-01",
+    "ClientId": 102,
+    "Services": "Прокат коньков"
+  },
+  {
+    "Id": 3,
+    "OrderCode": "ORD-20250003",
+    "DateCreated": "2025-01-02",
+    "ClientId": 101,
+    "Services": "Прокат велосипеда"
+  },
+  {
+    "Id": 4,
+    "OrderCode": "ORD-20250004",
+    "DateCreated": "2025-01-02",
+    "ClientId": 103,
+    "Services": "Прокат самоката"
+  },
+  {
+    "Id": 5,
+    "OrderCode": "ORD-20250005",
+    "DateCreated": "2025-01-03",
+    "ClientId": 104,
+    "Services": "Прокат лыж"
+  }
+]
