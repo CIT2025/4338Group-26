@@ -7,6 +7,8 @@
             <TextBlock Text="ФИО: Саликаева Валерия" FontSize="16" Margin="0,0,0,10"/>
             <TextBlock Text="Группа: 4338" FontSize="16" Margin="0,0,0,10"/>
             <TextBlock Text="Возраст: 18 лет" FontSize="16"/>
+            <Button x:Name="btnImport" Content="Импорт" Click="btnImport_Click_1"/>
+            <Button Content="Экспорт" Click="Button_Click"/>
         </StackPanel>
     </Grid>
 </Window>

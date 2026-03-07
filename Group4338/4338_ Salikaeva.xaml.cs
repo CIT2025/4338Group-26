@@ -1,27 +1,59 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.Data.Sqlite;  // Вместо System.Data.SQLite
+using System.IO;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace Group4338
 {
-    /// <summary>
-    /// Логика взаимодействия для _4338__Salikaeva.xaml
-    /// </summary>
-     public partial class _4338_Salikaeva : Window
+    public partial class _4338_Salikaeva : Window
     {
+        string dbPath = "orders.db";
+        DatabaseHelper dbHelper = new DatabaseHelper();
+        ExcelHelper excelHelper = new ExcelHelper();
+
         public _4338_Salikaeva()
         {
             InitializeComponent();
+            CreateDatabase();
+            this.Title = "4338_Salikaeva";
+        }
+
+        void CreateDatabase()
+        {
+            try
+            {
+                using (var conn = new SqliteConnection($"Data Source={dbPath}"))
+                {
+                    conn.Open();
+                    string sql = @"CREATE TABLE IF NOT EXISTS orders (
+                        id INTEGER PRIMARY KEY,
+                        order_code TEXT,
+                        date_created TEXT,
+                        client_id INTEGER,
+                        services TEXT)";
+                    using (var cmd = new SqliteCommand(sql, conn))
+                        cmd.ExecuteNonQuery();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка БД: {ex.Message}");
+            }
+        }
+
+        private void btnImport_Click_1(object sender, RoutedEventArgs e)
+        {
+            var orders = excelHelper.ImportFromExcel();
+            if (orders != null)
+            {
+                dbHelper.InsertOrders(orders, dbPath);
+                MessageBox.Show($"Импортировано {orders.Count} записей");
+            }
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            var orders = dbHelper.GetAllOrders(dbPath);
+            excelHelper.ExportToExcel(orders);
         }
     }
 }
