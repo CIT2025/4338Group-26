@@ -1,0 +1,12 @@
+[
+  { "ClientCode": "001", "Position": "ПРОДАВЕЦ", "Login": "seller1", "LoginType": "Web" },
+  { "ClientCode": "002", "Position": "МЕНЕДЖЕР", "Login": "manager1", "LoginType": "Mobile" },
+  { "ClientCode": "003", "Position": "ПРОДАВЕЦ", "Login": "seller2", "LoginType": "Web" },
+  { "ClientCode": "004", "Position": "АНАЛИТИК", "Login": "analyst1", "LoginType": "Desktop" },
+  { "ClientCode": "005", "Position": "ПРОДАВЕЦ", "Login": "seller3", "LoginType": "Mobile" },
+  { "ClientCode": "006", "Position": "МЕНЕДЖЕР", "Login": "manager2", "LoginType": "Web" },
+  { "ClientCode": "007", "Position": "ПРОДАВЕЦ", "Login": "seller4", "LoginType": "Desktop" },
+  { "ClientCode": "008", "Position": "АНАЛИТИК", "Login": "analyst2", "LoginType": "Mobile" },
+  { "ClientCode": "009", "Position": "ПРОДАВЕЦ", "Login": "seller5", "LoginType": "Web" },
+  { "ClientCode": "010", "Position": "МЕНЕДЖЕР", "Login": "manager3", "LoginType": "Desktop" }
+]
